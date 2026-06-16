@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAR - Relatório de Atividades e Resultados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .theme-dark {
+            background-color: #0f172a;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            background-color: rgba(2, 132, 199, 0.05);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-circle {
+            transition: stroke-dashoffset 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- CABEÇALHO EXECUTIVO -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-sky-600 p-2.5 rounded-lg flex items-center justify-center text-white shadow-lg shadow-sky-500/20">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-wider block uppercase">Relatório RAR</span>
+                        <span class="text-xs text-slate-400 font-medium">Gestão Jurídica de Resultados • Maio</span>
+                    </div>
+                </div>
+                
+                <!-- NAVEGAÇÃO -->
+                <nav class="hidden md:flex space-x-1 h-full items-center text-xs font-bold uppercase tracking-wider">
+                    <button onclick="showSection('visao-geral')" class="nav-btn tab-active px-5 py-7 transition-all duration-200 hover:text-sky-400" id="btn-visao-geral">Métricas & Metas</button>
+                    <button onclick="showSection('equipe')" class="nav-btn px-5 py-7 transition-all duration-200 hover:text-sky-400" id="btn-equipe">Produtividade do Time</button>
+                    <button onclick="showSection('entradas')" class="nav-btn px-5 py-7 transition-all duration-200 hover:text-sky-400" id="btn-entradas">Entradas por Objeto</button>
+                    <button onclick="showSection('operacional')" class="nav-btn px-5 py-7 transition-all duration-200 hover:text-sky-400" id="btn-operacional">Operacional & Estrutura</button>
+                </nav>
+                
+                <!-- MENU MOBILE -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-white p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DROPDOWN MOBILE MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 text-sm font-semibold uppercase">
+                <button onclick="showSection('visao-geral'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white">Métricas & Metas</button>
+                <button onclick="showSection('equipe'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white">Produtividade do Time</button>
+                <button onclick="showSection('entradas'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white">Entradas por Objeto</button>
+                <button onclick="showSection('operacional'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-md text-slate-300 hover:bg-slate-700 hover:text-white">Operacional & Estrutura</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SEÇÃO 1: VISÃO GERAL (MÉTRICAS & METAS) -->
+        <section id="visao-geral" class="content-section active">
+            <!-- Jumbotron Informativo -->
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-12 px-4 shadow-inner">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-2 tracking-tight">Painel Executivo de Resultados</h2>
+                        <p class="text-slate-300 text-sm max-w-xl">Acompanhamento consolidado de metas do cliente, volumetria da base ativa, novos processos distribuídos e resultados de encerramentos do mês de Maio.</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-800/80 p-4 rounded-xl border border-slate-700/50 backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Atingimento Global</span>
+                            <span class="text-2xl font-black text-emerald-400">74,56%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Principais Números da Base e Audiências -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Base Ativa Geral</p>
+                            <p class="text-3xl font-black text-slate-900">5.086</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500 font-medium">
+                            <span>MA: <strong class="text-slate-800">4.207</strong></span>
+                            <span>BA: <strong class="text-slate-800">879</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Audiências Realizadas</p>
+                            <p class="text-3xl font-black text-slate-900">49</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500 font-medium">
+                            <span>Correspondente: <strong class="text-slate-800">40</strong></span>
+                            <span>Internas: <strong class="text-slate-800">9</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Novas Entradas (MA)</p>
+                            <p class="text-3xl font-black text-slate-900">163</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500">
+                            <span class="flex items-center gap-1 text-sky-600 font-semibold">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                                Distribuição Ativa
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Sustentação Oral</p>
+                            <p class="text-3xl font-black text-slate-900">0</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500 font-medium">
+                            <span>Aptos: <strong class="text-emerald-600">5</strong></span>
+                            <span>Em Análise: <strong class="text-amber-500">15</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Metas de Resultados de Performance -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Tabela de Metas -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 114 0v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                                Tabela de Atingimento de Metas (Maio)
+                            </h3>
+                            <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-100">Resultado Final</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold border-b border-slate-100">
+                                    <tr>
+                                        <th class="px-6 py-4">Métrica</th>
+                                        <th class="px-6 py-4 text-center">Peso</th>
+                                        <th class="px-6 py-4 text-center">Realizado</th>
+                                        <th class="px-6 py-4 text-right">Atingimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium">
+                                    <tr class="hover:bg-slate-50/50">
+                                        <td class="px-6 py-4 text-slate-900">Encerramentos</td>
+                                        <td class="px-6 py-4 text-center text-slate-500">20%</td>
+                                        <td class="px-6 py-4 text-center text-emerald-600 font-semibold">105,90%</td>
+                                        <td class="px-6 py-4 text-right text-slate-900 font-semibold">21,18%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50">
+                                        <td class="px-6 py-4 text-slate-900">Acordos</td>
+                                        <td class="px-6 py-4 text-center text-slate-500">25%</td>
+                                        <td class="px-6 py-4 text-center text-slate-600">28,40%</td>
+                                        <td class="px-6 py-4 text-right text-slate-900 font-semibold">7,10%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50">
+                                        <td class="px-6 py-4 text-slate-900">Sem Ônus</td>
+                                        <td class="px-6 py-4 text-center text-slate-500">35%</td>
+                                        <td class="px-6 py-4 text-center text-emerald-600 font-semibold">87,60%</td>
+                                        <td class="px-6 py-4 text-right text-slate-900 font-semibold">30,66%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50">
+                                        <td class="px-6 py-4 text-slate-900">TML</td>
+                                        <td class="px-6 py-4 text-center text-slate-500">20%</td>
+                                        <td class="px-6 py-4 text-center text-slate-600">78,10%</td>
+                                        <td class="px-6 py-4 text-right text-slate-900 font-semibold">15,62%</td>
+                                    </tr>
+                                    <tr class="bg-slate-50 font-bold border-t border-slate-200">
+                                        <td class="px-6 py-4 text-slate-900">Consolidado Final</td>
+                                        <td class="px-6 py-4 text-center text-slate-900">100%</td>
+                                        <td class="px-6 py-4 text-center text-slate-400">—</td>
+                                        <td class="px-6 py-4 text-right text-sky-600 text-base font-black">74,56%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Card Informativo de Resultados em Números -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                Metas em Números Reais
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                                    <span class="text-sm text-slate-600 font-medium">Encerramento Total</span>
+                                    <span class="text-lg font-bold text-slate-900">202</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                                    <span class="text-sm text-slate-600 font-medium">Acordos Consolidados</span>
+                                    <span class="text-lg font-bold text-slate-900">67</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                                    <span class="text-sm text-slate-600 font-medium">Sem Ônus</span>
+                                    <span class="text-lg font-bold text-slate-900">97</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                                    <span class="text-sm text-slate-600 font-medium">TML (Tempo Médio)</span>
+                                    <span class="text-lg font-bold text-slate-900">6.775</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados Finais dos Processos Encerrados -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" /></svg>
+                        Nº de Processos Encerrados por Sentença & Acordo
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-emerald-50 border border-emerald-100 p-5 rounded-xl">
+                            <span class="text-xs text-emerald-700 font-extrabold uppercase tracking-widest block mb-1">Favoráveis</span>
+                            <span class="text-3xl font-black text-emerald-800">87</span>
+                        </div>
+                        <div class="bg-red-50 border border-red-100 p-5 rounded-xl">
+                            <span class="text-xs text-red-700 font-extrabold uppercase tracking-widest block mb-1">Desfavoráveis</span>
+                            <span class="text-3xl font-black text-red-800">101</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-100 p-5 rounded-xl">
+                            <span class="text-xs text-amber-700 font-extrabold uppercase tracking-widest block mb-1">Acordos Realizados</span>
+                            <span class="text-3xl font-black text-amber-800">19</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 p-5 rounded-xl flex flex-col justify-center items-center">
+                            <span class="text-xs text-slate-600 font-extrabold uppercase tracking-widest block mb-1">Total Geral</span>
+                            <span class="text-3xl font-black text-slate-950">207</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: PRODUTIVIDADE DA EQUIPE -->
+        <section id="equipe" class="content-section">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-12 px-4">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-2 tracking-tight">Produtividade & Operação Geral</h2>
+                        <p class="text-slate-300 text-sm max-w-xl">Acompanhamento individualizado de prazos, compromissos executados e detalhamento de recessos agendados no mês.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Tabela de Produtividade dos Advogados -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/50">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                            Volume de Compromissos e Prazos por Advogado
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold border-b border-slate-100">
+                                <tr>
+                                    <th class="px-6 py-4">Advogado(a)</th>
+                                    <th class="px-6 py-4 text-center">Compromissos Realizados</th>
+                                    <th class="px-6 py-4 text-center">Prazos Tratados</th>
+                                    <th class="px-6 py-4 text-right">Total Produção</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-medium">
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Amanda Moura Fonseca Cavalcanti</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">248</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">80</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">328</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Ana Luiza Ferreira Cordeiro</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">114</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">122</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">236</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Gabriela Lysias Segal Pedrosa</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">114</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">55</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">169</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 bg-sky-50/10">
+                                    <td class="px-6 py-4 text-slate-900 flex items-center gap-1">
+                                        Gabriela Miranda de França
+                                        <span class="text-[10px] bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded font-semibold">Maior Volumetria</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-bold">346</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-bold">167</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-black">513</td>
+                                end hover:bg-slate-50/50
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">José Durval Ferreira Lins Neto</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">230</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">51</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">281</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Dafyni Gomes Nascimento</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">259</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">70</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">329</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Maria Luiza Macedo Cavalcanti</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">1</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">145</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">146</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Emily de Oliveira Dias</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">87</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">206</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">293</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Victor Ferro Soares</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">147</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">78</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">225</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="px-6 py-4 text-slate-900">Victor Geday Ribeiro Siqueira</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">178</td>
+                                    <td class="px-6 py-4 text-center text-slate-600">99</td>
+                                    <td class="px-6 py-4 text-right text-sky-600 font-bold">277</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recessos e Observações Importantes do Período -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Observações da Operação -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            Observações Operacionais do Mês
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-slate-500 text-sm">
+                                <span class="font-bold block text-slate-900">Focal em Cálculos de Condenação:</span>
+                                <p class="text-slate-600 mt-1"><strong>Maria Luiza (MLMC)</strong> atua como advogada focal para cálculo de condenação e acordo.</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-slate-500 text-sm">
+                                <span class="font-bold block text-slate-900">Sustentação Oral & Contabilidade:</span>
+                                <p class="text-slate-600 mt-1"><strong>Victor Geday (VRSI)</strong> é o advogado focal de pendência contábil e sustentações orais.</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-slate-500 text-sm">
+                                <span class="font-bold block text-slate-900">Apoio em Cálculos e Acordos na última semana:</span>
+                                <p class="text-slate-600 mt-1">Os advogados <strong>José Durval (JDN)</strong> e <strong>Victor Ferro (VFS)</strong> reforçaram o tratamento de cálculos e acordos na última semana de Maio.</p>
+                            </div>
+                            <div class="bg-sky-50 p-4 rounded-xl border-l-4 border-sky-500 text-sm">
+                                <span class="font-bold block text-sky-900">Acompanhamento e Mentoria de Performance:</span>
+                                <p class="text-sky-700 mt-1">A advogada <strong>Dafyni Gomes Nascimento</strong> está em período de acompanhamento contínuo estabelecido em 3 meses.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recessos & Focos Estratégicos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                Escalas, Recessos & Estratégicos
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-red-50 text-red-800 p-4 rounded-xl border border-red-100">
+                                    <span class="text-xs font-black uppercase tracking-wider block mb-1">Período de Recesso Gozado</span>
+                                    <div class="flex justify-between items-center text-sm font-semibold">
+                                        <span>Maria Luiza (MLMC)</span>
+                                        <span class="bg-red-200/50 px-2 py-0.5 rounded">07/05 até 22/05/2026</span>
+                                    </div>
+                                </div>
+                                <div class="bg-amber-50 text-amber-800 p-4 rounded-xl border border-amber-100 text-sm">
+                                    <span class="text-xs font-black uppercase tracking-wider block mb-1">Processos de Complexidade e Estratégicos</span>
+                                    <p class="font-medium"><strong>Gabriela Lysias (GPS):</strong> Advogada designada exclusivamente para o acompanhamento dos processos estratégicos da equipe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ENTRADAS POR OBJETO -->
+        <section id="entradas" class="content-section">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-12 px-4">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-2 tracking-tight">Novas Entradas & Objetos Reclamados</h2>
+                        <p class="text-slate-300 text-sm max-w-xl">Detalhamento dos 163 processos distribuídos em Maio. Estado focalizado: Maranhão (MA).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Painel de Busca e Filtro de Objetos -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="font-bold text-slate-900">Listagem Completa de Objetos de Processos</h3>
+                            <p class="text-xs text-slate-500">Filtre em tempo real por termos específicos da petição inicial (ex: seguro, cartão, golpe, tarifa).</p>
+                        </div>
+                        <div class="relative max-w-md w-full">
+                            <input type="text" id="objectSearch" oninput="filterObjects()" placeholder="Pesquisar por objeto..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-sky-500 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Objetos -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-100">
+                        <table class="w-full text-left text-sm border-collapse" id="objectsTable">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold border-b border-slate-100">
+                                <tr>
+                                    <th class="px-6 py-4">Estado</th>
+                                    <th class="px-6 py-4">Objeto Reclamado</th>
+                                    <th class="px-6 py-4 text-center">Quantidade</th>
+                                    <th class="px-6 py-4 text-right">Proporção (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                <tr class="object-row" data-name="cart consig nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CART CONSIG-NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">5</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">3,07%</td>
+                                </tr>
+                                <tr class="object-row" data-name="cart cred cobr compra nao reconhecida">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CART CRED-COBR COMPRA NAO RECONHECIDA</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="cart cred cobr n reconhecida encarg juros">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CART CRED-COBR N RECONHECIDA ENCARG/JUROS</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="cart cred cobr seguro nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CART CRED-COBR SEGURO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">2</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">1,23%</td>
+                                </tr>
+                                <tr class="object-row" data-name="cart cred contrato nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CART CRED-CONTRATO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">10</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">6,13%</td>
+                                </tr>
+                                <tr class="object-row" data-name="consorcio contrato nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONSORCIO-CONTRATO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta bloqueio indevido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-BLOQUEIO INDEVIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row bg-sky-50/10" data-name="conta cobr de tarifa cesta de servicos">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-black text-sky-800">CONTA-COBR DE TARIFA CESTA DE SERVICOS</td>
+                                    <td class="px-6 py-4 text-center text-sky-800 font-black">38</td>
+                                    <td class="px-6 py-4 text-right text-sky-800 font-black">23,31%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta golpe falsa central funcionario">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-GOLPE FALSA CENTRAL/FUNCIONARIO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta golpe falso advogado">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-GOLPE FALSO ADVOGADO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta golpe posso ajudar">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-GOLPE POSSO AJUDAR</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta saque transf pagto nao autorizados">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-SAQUE/TRANSF/PAGTO NAO AUTORIZADOS</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">2</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">1,23%</td>
+                                </tr>
+                                <tr class="object-row" data-name="conta tarifa de extratos e ou saques">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CONTA-TARIFA DE EXTRATOS E/OU SAQUES</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="cred rural deb antecipado das parcelas">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">CRED RURAL-DEB ANTECIPADO DAS PARCELAS</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="debito autom nao autoriz pelo cliente">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">DEBITO AUTOM-NAO AUTORIZ PELO CLIENTE</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">11</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">6,75%</td>
+                                </tr>
+                                <tr class="object-row" data-name="documentos exibicao de documentos">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">DOCUMENTOS-EXIBICAO DE DOCUMENTOS</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="emp consig cobr seguro prestamista nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">EMP CONSIG-COBR SEGURO PRESTAMISTA NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row bg-slate-50/50" data-name="emp consig contrato nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-950">EMP CONSIG-CONTRATO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-950 font-bold">20</td>
+                                    <td class="px-6 py-4 text-right text-slate-600">12,27%</td>
+                                </tr>
+                                <tr class="object-row" data-name="emp consig desconto refinanciamento nao reconhecid">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">EMP CONSIG-DESCONTO REFINANCIAMENTO NAO RECONHECID</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="emprest contrato nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">EMPREST-CONTRATO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">8</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">4,91%</td>
+                                </tr>
+                                <tr class="object-row" data-name="emprest debito mora cred pess nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">EMPREST-DEBITO MORA CRED PESS NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">4</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">2,45%</td>
+                                </tr>
+                                <tr class="object-row" data-name="limite cheque especial encargo nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">LIMITE CHEQUE ESPECIAL-ENCARGO NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">7</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">4,29%</td>
+                                </tr>
+                                <tr class="object-row" data-name="nao comunicacao negativacao bacen scr">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">NAO COMUNICACAO NEGATIVACAO BACEN SCR</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="pix golpe falsa central funcionario">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">PIX-GOLPE FALSA CENTRAL/FUNCIONARIO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row" data-name="plano odontologico nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">PLANO ODONTOLOGICO-NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">1</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">0,61%</td>
+                                </tr>
+                                <tr class="object-row bg-slate-50/50" data-name="seguro de vida nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-950">SEGURO DE VIDA-NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-950 font-bold">19</td>
+                                    <td class="px-6 py-4 text-right text-slate-600">11,66%</td>
+                                </tr>
+                                <tr class="object-row" data-name="seguro residencial nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">SEGURO RESIDENCIAL-NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">8</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">4,91%</td>
+                                </tr>
+                                <tr class="object-row" data-name="seguro vida">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">SEGURO-VIDA</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">2</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">1,23%</td>
+                                </tr>
+                                <tr class="object-row" data-name="tit capitalizacao nao reconhecido">
+                                    <td class="px-6 py-4 text-slate-400 font-semibold">MA</td>
+                                    <td class="px-6 py-4 font-bold text-slate-900">TIT CAPITALIZACAO-NAO RECONHECIDO</td>
+                                    <td class="px-6 py-4 text-center text-slate-900 font-semibold">11</td>
+                                    <td class="px-6 py-4 text-right text-slate-500">6,75%</td>
+                                </tr>
+                                <tr class="bg-slate-100 font-extrabold text-base border-t-2 border-slate-300">
+                                    <td class="px-6 py-4 text-slate-500">TOTAL</td>
+                                    <td class="px-6 py-4 text-slate-900">MA - Geral</td>
+                                    <td class="px-6 py-4 text-center text-slate-950 text-lg">163</td>
+                                    <td class="px-6 py-4 text-right text-sky-700">100,00%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: OPERACIONAL & ESTRUTURA -->
+        <section id="operacional" class="content-section">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-12 px-4">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-2 tracking-tight">Estrutura Operacional & Organograma</h2>
+                        <p class="text-slate-300 text-sm max-w-xl">Mapeamento hierárquico da equipe jurídica, atribuições focaise fluxos diários de saneamento e relatórios.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Organograma Funcional -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold text-slate-900 mb-6 flex items-center gap-2 pb-2 border-b border-slate-100">
+                        <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                        Organograma e Divisão de Atribuições
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Coordenação e Liderança -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-slate-900 text-white p-5 rounded-xl border border-slate-800">
+                                <span class="text-xs uppercase font-extrabold tracking-wider text-slate-400">Coordenação Geral</span>
+                                <h4 class="text-lg font-black mt-1">Silvio Soares</h4>
+                            </div>
+                            <div class="bg-slate-800 text-white p-5 rounded-xl border border-slate-700">
+                                <span class="text-xs uppercase font-extrabold tracking-wider text-sky-400">Liderança, Estratégico & Operação</span>
+                                <h4 class="text-lg font-black mt-1">Laís</h4>
+                            </div>
+                        </div>
+
+                        <!-- Assistentes -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-xs bg-sky-100 text-sky-800 font-extrabold uppercase px-2.5 py-1 rounded">Assistência Jurídica</span>
+                            </div>
+                            <h4 class="text-slate-900 font-bold text-base mb-2">Emily</h4>
+                            <p class="text-xs text-slate-500 mb-3"><strong>Nota operacional:</strong> Atualmente assumindo a pauta de vaga de advogado.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs font-semibold text-slate-700">
+                                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> Leitura de E-mails
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> Leitura & Divisão de Publicações
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> Organização das Pautas dos Advogados
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> Análise de Casos Remarcados / Concluídos
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span> Divisão & Validação de Minutas de Acordo
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Focais de Atuação por Advogado -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <span class="text-xs bg-slate-200 text-slate-700 font-extrabold uppercase px-2.5 py-1 rounded block w-fit mb-4">Advogados Focais</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Cálculos & Depósitos</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Maria Luiza (MLMC)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Focal de cálculos de condenação/acordo, depósitos e pagamentos.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Análise de Bloqueios</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Victor Ferro (VFS)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Focal principal de análise de bloqueios de contas.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Acompanhamento de OBF</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">José Durval (JDN) & Dafyni (DGN)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Focais dedicados para solicitação e acompanhamento de OBF.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Sustentação Oral</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Victor Siqueira (VRSI)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Focal exclusivo para sustentações em tribunais.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Publicações</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Gabriela França (GMF)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Responsável pelo saneamento e controle das publicações do diário oficial.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Atuação Estratégica</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Gabriela Pedrosa (GSP)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Responsável pelas contas de alta complexidade e Santander.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Validação de Minutas</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Ana Luiza (ALFC)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Encarregada do fluxo de conferência de minutas para acordos judiciais.</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-400 block mb-1">Pauta de Audiências</span>
+                                    <span class="font-extrabold text-slate-900 block text-sm">Amanda Cavalcanti (AFC)</span>
+                                    <span class="text-xs text-slate-500 mt-1 block">Focal do controle de correspondentes e montagem da pauta diária.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Relatórios Periódicos do Cliente -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-2 border-b border-slate-100">
+                            <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.243.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                            Rotinas de Relatórios & Diligências
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-xs font-extrabold text-slate-500 uppercase block">Relatório Diário de Bloqueio</span>
+                                <p class="text-sm text-slate-900 font-bold mt-1">Tratamento realizado pelo advogado Victor Ferro (VFS)</p>
+                                <div class="mt-2 flex gap-4 text-xs font-bold text-slate-600">
+                                    <span class="bg-slate-200 px-2 py-0.5 rounded">15 E-mails enviados</span>
+                                    <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded">28 Processos tratados</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-xs font-extrabold text-slate-500 uppercase block">Tratamento Periódico (Todo dia 20)</span>
+                                <p class="text-sm text-slate-900 font-bold mt-1">Relatório de Autores Falecidos por Gabriela França (GMF)</p>
+                                <div class="mt-2 flex gap-4 text-xs font-bold text-slate-600">
+                                    <span class="bg-slate-200 px-2 py-0.5 rounded">Análise de 70 processos com diligenciamento</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-2 border-b border-slate-100">
+                            <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+                            Saneamentos & Mutirões do Mês
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-sky-50/50 p-4 rounded-xl border border-sky-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-extrabold text-sky-800 uppercase block">Saneamento de Base</span>
+                                    <p class="text-xs text-sky-700 font-semibold mt-0.5">Localização de processos aptos para encerrar (DeepLegal)</p>
+                                </div>
+                                <span class="text-xl font-black text-sky-900">2.700 <span class="text-xs font-medium text-sky-700">processos</span></span>
+                            </div>
+                            <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-extrabold text-emerald-800 uppercase block">Mutirão de Cálculos</span>
+                                    <p class="text-xs text-emerald-700 font-semibold mt-0.5">Análise e projeção de propostas de acordo</p>
+                                </div>
+                                <span class="text-xl font-black text-emerald-900">591 <span class="text-xs font-medium text-emerald-700">cálculos</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Métricas de RH da Equipe -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-900 mb-4">Indicadores de RH & Retenção</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-950 block mb-1">Métrica de Turnover:</span>
+                            <span class="text-2xl font-black text-emerald-600 block">0%</span>
+                            <span class="text-xs text-slate-500 mt-1 block">Nenhuma saída de colaboradores registrada no período consolidado.</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="font-bold text-slate-950 block mb-1">Processos de Promoção & Treinamento:</span>
+                                <p class="text-slate-600">Promoção de <strong>Dafyni Gomes do Nascimento</strong> em transição de estagiária para Assistente e de Assistente para Advogada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER EXECUTIVO -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-900 text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-bold tracking-widest text-slate-500 uppercase">RAR • Relatório de Atividades e Resultados</p>
+            <p>&copy; 2026 - Painel Interativo Legal • Base Consolidada de Auditoria de Performance</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para mostrar e esconder as seções com as abas
+        function showSection(sectionId) {
+            // Remove ativa de todas
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Ativa a desejada
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualiza os estilos de botões da barra
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Função do menu responsivo mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Busca e filtro dinâmico de objetos da tabela
+        function filterObjects() {
+            const searchValue = document.getElementById('objectSearch').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.object-row');
+            
+            rows.forEach(row => {
+                const name = row.getAttribute('data-name');
+                if (name && name.includes(searchValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
